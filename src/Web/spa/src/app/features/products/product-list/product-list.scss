@@ -1,0 +1,153 @@
+:host {
+  display: block;
+}
+
+/* ---- Page header ---- */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.crumb {
+  font-size: 0.76rem;
+  color: var(--mat-sys-on-surface-variant);
+  margin-bottom: 8px;
+}
+
+.crumb strong {
+  color: var(--mat-sys-on-surface);
+  font-weight: 600;
+}
+
+.crumb span {
+  margin: 0 4px;
+}
+
+.page-head h1 {
+  margin: 0;
+  font-size: 1.72rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.page-head p.muted {
+  margin: 5px 0 0;
+}
+
+.page-head__tools {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---- KPI cards ---- */
+/* Laid out on the global 12-column grid (.row + .col-*) — see styles.scss.
+   col-12 (mobile) → col-sm-6 (2-up) → col-lg-3 (4-up). */
+.kpis {
+  --grid-gap: 16px;
+  margin-bottom: 22px;
+}
+
+.kpi {
+  padding: 18px;
+  border-radius: var(--app-radius);
+  background: var(--mat-sys-surface);
+  border: 1px solid color-mix(in oklab, var(--mat-sys-outline-variant) 45%, transparent);
+  box-shadow: var(--app-shadow-soft);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.kpi:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--app-shadow-hover);
+}
+
+.kpi__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.kpi__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.kpi__chip {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+
+.kpi__chip mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.kpi__value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi__hint {
+  font-size: 0.77rem;
+  margin-top: 4px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.kpi__chip--teal  { background: var(--mat-sys-primary-container); color: var(--mat-sys-on-primary-container); }
+.kpi__chip--green { background: var(--app-success-bg); color: var(--app-success); }
+.kpi__chip--amber { background: var(--app-warning-bg); color: var(--app-warning); }
+.kpi__chip--red   { background: var(--app-danger-bg);  color: var(--app-danger); }
+
+.kpi__hint--green { color: var(--app-success); }
+.kpi__hint--amber { color: var(--app-warning); }
+.kpi__hint--red   { color: var(--app-danger); }
+
+/* ---- Table section ---- */
+.table-section {
+  margin-top: 4px;
+}
+
+.table-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.table-head h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+
+.count {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mat-sys-on-surface-variant);
+  background: var(--mat-sys-surface-container-highest);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.table-progress {
+  margin-bottom: 10px;
+  border-radius: 999px;
+}

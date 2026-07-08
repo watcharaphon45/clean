@@ -1,0 +1,48 @@
+.sidenav {
+  padding: 10px 10px;
+}
+
+.sidenav__label {
+  margin: 14px 12px 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+/* Rounded, gently-animated nav items */
+.sidenav a[mat-list-item] {
+  border-radius: 14px;
+  margin: 3px 0;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sidenav a[mat-list-item]:hover {
+  background: var(--mat-sys-surface-container-high);
+}
+
+/* Soft "pill" active indicator (Material navigation-rail style) */
+.sidenav a[mat-list-item].is-active {
+  background: var(--mat-sys-primary-container);
+  // These tokens recolor the label + icon when Angular Material reads them;
+  // if not, the default on-surface colors remain readable on the container.
+  --mat-list-list-item-label-text-color: var(--mat-sys-on-primary-container);
+  --mat-list-list-item-leading-icon-color: var(--mat-sys-on-primary-container);
+}
+
+.sidenav__badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--mat-sys-surface-container-highest);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.sidenav a[mat-list-item].is-active .sidenav__badge {
+  background: color-mix(in oklab, var(--mat-sys-on-primary-container) 16%, transparent);
+  color: var(--mat-sys-on-primary-container);
+}

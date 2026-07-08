@@ -1,0 +1,120 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  gap: 6px;
+  background: color-mix(in oklab, var(--mat-sys-surface) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(8px);
+  color: var(--mat-sys-on-surface);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--mat-sys-outline-variant) 45%, transparent),
+    0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 4px;
+}
+
+.topbar__logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+}
+
+.topbar__logo mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.topbar__title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.topbar__title strong {
+  color: var(--mat-sys-primary);
+  font-weight: 700;
+}
+
+.topbar__spacer {
+  flex: 1;
+}
+
+.topbar__user {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mat-sys-on-surface);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.topbar__user:hover {
+  background: color-mix(in oklab, var(--mat-sys-on-surface) 8%, transparent);
+}
+
+.topbar__user:focus-visible {
+  outline: 2px solid var(--mat-sys-primary);
+  outline-offset: 2px;
+}
+
+.topbar__avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.topbar__user-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.topbar__username {
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.topbar__role {
+  font-size: 0.72rem;
+  color: var(--mat-sys-on-surface-variant);
+  white-space: nowrap;
+}
+
+.topbar__caret {
+  flex: none;
+  margin-left: -2px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+@media (max-width: 599px) {
+  .topbar__title,
+  .topbar__user-meta {
+    display: none;
+  }
+}
