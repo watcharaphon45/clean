@@ -1,0 +1,13 @@
+{
+  // TEMPLATE — copy this file to `appsettings.Development.json` (which is git-ignored)
+  // and fill in your own local SQL Server. NEVER commit real credentials.
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=<HOST>\\<INSTANCE>;Database=<DB>;User Id=<USER>;Password=<PASSWORD>;TrustServerCertificate=True;MultipleActiveResultSets=true"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}

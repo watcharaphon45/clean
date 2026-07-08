@@ -1,0 +1,42 @@
+<mat-form-field appearance="outline" class="field">
+  @if (label()) {
+    <mat-label>{{ label() }}</mat-label>
+  }
+  <input
+    matInput
+    [formControl]="inputControl"
+    [matAutocomplete]="auto"
+    [placeholder]="placeholder()"
+    [required]="required()"
+    autocomplete="off"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+  />
+
+  @if (hasValue() && !inputControl.disabled) {
+    <button
+      matIconButton
+      matSuffix
+      type="button"
+      aria-label="Clear selection"
+      (mousedown)="$event.preventDefault()"
+      (click)="clear()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  } @else {
+    <mat-icon matSuffix class="ddl-arrow">arrow_drop_down</mat-icon>
+  }
+
+  <mat-autocomplete #auto [displayWith]="displayFn" (optionSelected)="onSelected($event)">
+    @for (option of filteredOptions(); track option.value) {
+      <mat-option [value]="option">{{ option.label }}</mat-option>
+    } @empty {
+      <mat-option disabled>ไม่พบรายการที่ตรงกัน</mat-option>
+    }
+  </mat-autocomplete>
+
+  @if (hint()) {
+    <mat-hint>{{ hint() }}</mat-hint>
+  }
+</mat-form-field>

@@ -1,0 +1,95 @@
+<div class="dt">
+  <div class="dt__scroll">
+    <table class="dt__table">
+      <thead>
+        @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
+          <tr>
+            @for (header of headerGroup.headers; track header.id) {
+              <th
+                class="dt__th"
+                [class.dt__th--sortable]="header.column.getCanSort()"
+                [class.dt__th--sorted]="!!header.column.getIsSorted()"
+                [style.text-align]="header.column.columnDef.meta?.align"
+                (click)="header.column.getToggleSortingHandler()?.($event)"
+              >
+                <span class="dt__th-inner">
+                  <ng-container
+                    *flexRender="
+                      header.column.columnDef.header;
+                      props: header.getContext();
+                      let headerContent
+                    "
+                    >{{ headerContent }}</ng-container
+                  >
+                  @if (header.column.getCanSort()) {
+                    <mat-icon class="dt__sort" aria-hidden="true">
+                      {{
+                        header.column.getIsSorted() === 'asc'
+                          ? 'arrow_upward'
+                          : header.column.getIsSorted() === 'desc'
+                            ? 'arrow_downward'
+                            : 'unfold_more'
+                      }}
+                    </mat-icon>
+                  }
+                </span>
+              </th>
+            }
+          </tr>
+        }
+      </thead>
+
+      <tbody>
+        @for (row of table.getRowModel().rows; track row.id) {
+          <tr class="dt__row">
+            @for (cell of row.getVisibleCells(); track cell.id) {
+              <td class="dt__td" [style.text-align]="cell.column.columnDef.meta?.align">
+                <ng-container
+                  *flexRender="
+                    cell.column.columnDef.cell;
+                    props: cell.getContext();
+                    let cellContent
+                  "
+                  >{{ cellContent }}</ng-container
+                >
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td class="dt__empty" [attr.colspan]="table.getAllLeafColumns().length">
+              {{ emptyText() }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (pageable() && table.getPageCount() > 0) {
+    <div class="dt__footer">
+      <span class="dt__count">{{ rangeLabel() }}</span>
+      <div class="dt__pager">
+        <button
+          matIconButton
+          [disabled]="!table.getCanPreviousPage()"
+          (click)="table.previousPage()"
+          aria-label="Previous page"
+        >
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <span class="dt__page"
+          >{{ table.getState().pagination.pageIndex + 1 }} / {{ table.getPageCount() }}</span
+        >
+        <button
+          matIconButton
+          [disabled]="!table.getCanNextPage()"
+          (click)="table.nextPage()"
+          aria-label="Next page"
+        >
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+    </div>
+  }
+</div>

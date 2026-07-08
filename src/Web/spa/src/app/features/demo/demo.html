@@ -1,0 +1,159 @@
+<header class="page-head">
+  <div>
+    <nav class="crumb">Home <span>/</span> <strong>Demo</strong></nav>
+    <h1>Component Demo</h1>
+    <p class="muted">
+      ตัวอย่างการใช้งาน form components กลางทั้งหมด — ลองแก้ค่าในแต่ละช่อง
+      แล้วดูค่าที่ผูกกับฟอร์มอัปเดตสดๆ ท้ายหน้า
+    </p>
+  </div>
+</header>
+
+<form [formGroup]="form" class="row demo-grid">
+  <!-- Text box -->
+  <section class="demo-card col-12 col-md-6">
+    <div class="demo-card__head">
+      <h2>Text box</h2>
+      <code class="tag">&lt;app-text-box&gt;</code>
+    </div>
+    <p class="muted">ช่องข้อความบรรทัดเดียว</p>
+    <div class="demo-card__live">
+      <app-text-box
+        label="Product name"
+        formControlName="name"
+        [required]="true"
+        hint="สูงสุด 200 ตัวอักษร"
+      />
+    </div>
+    <pre class="code"><code>{{ snippets.textBox }}</code></pre>
+  </section>
+
+  <!-- Number box -->
+  <section class="demo-card col-12 col-md-6">
+    <div class="demo-card__head">
+      <h2>Number box</h2>
+      <code class="tag">&lt;app-number-box&gt;</code>
+    </div>
+    <p class="muted">ช่องตัวเลข — เลือกโหมด integer / decimal</p>
+    <div class="demo-card__live">
+      <app-number-box label="Price (฿)" formControlName="price" [decimals]="2" currency hint="decimals=2 + currency → 1,234.50" />
+      <app-number-box label="Quantity" formControlName="quantity" hint="decimals=0 (default) → จำนวนเต็ม" />
+    </div>
+    <pre class="code"><code>{{ snippets.numberBox }}</code></pre>
+  </section>
+
+  <!-- Select -->
+  <section class="demo-card col-12 col-md-6">
+    <div class="demo-card__head">
+      <h2>Select input</h2>
+      <code class="tag">&lt;app-select-input&gt;</code>
+    </div>
+    <p class="muted">Dropdown จากรายการ options</p>
+    <div class="demo-card__live">
+      <app-select-input label="Category" formControlName="category" [options]="categories" />
+    </div>
+    <pre class="code"><code>{{ snippets.select }}</code></pre>
+  </section>
+
+  <!-- Date picker -->
+  <section class="demo-card col-12 col-md-6">
+    <div class="demo-card__head">
+      <h2>Date picker</h2>
+      <code class="tag">&lt;app-date-picker&gt;</code>
+    </div>
+    <p class="muted">เลือกวันที่ (คืนค่าเป็น Date)</p>
+    <div class="demo-card__live">
+      <app-date-picker label="Launch date" formControlName="launchDate" />
+    </div>
+    <pre class="code"><code>{{ snippets.datePicker }}</code></pre>
+  </section>
+
+  <!-- Checkbox -->
+  <section class="demo-card col-12 col-md-6">
+    <div class="demo-card__head">
+      <h2>Checkbox</h2>
+      <code class="tag">&lt;app-checkbox&gt;</code>
+    </div>
+    <p class="muted">ติ๊กถูก (คืนค่าเป็น boolean)</p>
+    <div class="demo-card__live">
+      <app-checkbox label="Active" formControlName="isActive" />
+    </div>
+    <pre class="code"><code>{{ snippets.checkbox }}</code></pre>
+  </section>
+
+  <!-- Area box -->
+  <section class="demo-card col-12 col-md-6">
+    <div class="demo-card__head">
+      <h2>Area box</h2>
+      <code class="tag">&lt;app-area-box&gt;</code>
+    </div>
+    <p class="muted">ข้อความหลายบรรทัด (textarea)</p>
+    <div class="demo-card__live">
+      <app-area-box label="Description" formControlName="description" [rows]="4" />
+    </div>
+    <pre class="code"><code>{{ snippets.areaBox }}</code></pre>
+  </section>
+
+  <!-- 12-column grid system -->
+  <section class="demo-card col-12">
+    <div class="demo-card__head">
+      <h2>12-column grid</h2>
+      <code class="tag">.row / .col-*</code>
+    </div>
+    <p class="muted">
+      ระบบ grid 12 คอลัมน์ (global) — ลองย่อ/ขยายหน้าต่างดูคอลัมน์ปรับตามขนาดจอ
+      (mobile-first: sm 576 · md 768 · lg 992 · xl 1200)
+    </p>
+
+    <div class="grid-demo">
+      <div class="row">
+        <div class="col-12 col-md-6"><span class="grid-demo__col">col-12 · col-md-6</span></div>
+        <div class="col-12 col-md-6"><span class="grid-demo__col">col-12 · col-md-6</span></div>
+      </div>
+      <div class="row">
+        <div class="col-6 col-md-4"><span class="grid-demo__col">col-6 · col-md-4</span></div>
+        <div class="col-6 col-md-4"><span class="grid-demo__col">col-6 · col-md-4</span></div>
+        <div class="col-12 col-md-4"><span class="grid-demo__col">col-12 · col-md-4</span></div>
+      </div>
+      <div class="row">
+        <div class="col-4"><span class="grid-demo__col">col-4</span></div>
+        <div class="col-4"><span class="grid-demo__col">col-4</span></div>
+        <div class="col-4"><span class="grid-demo__col">col-4</span></div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-md-6 offset-md-3">
+          <span class="grid-demo__col grid-demo__col--accent">col-md-6 · offset-md-3</span>
+        </div>
+      </div>
+    </div>
+
+    <pre class="code"><code>{{ snippets.grid }}</code></pre>
+  </section>
+
+  <!-- Data table (TanStack + shared component) -->
+  <section class="demo-card col-12">
+    <div class="demo-card__head">
+      <h2>Data table</h2>
+      <code class="tag">&lt;app-data-table&gt;</code>
+    </div>
+    <p class="muted">
+      Shared component ที่ขับด้วย <strong>TanStack Table</strong> (headless) — คลิกหัวคอลัมน์เพื่อ
+      sort, เลื่อนหน้าได้ด้านล่าง, คอลัมน์ Status เป็น cell แบบ component (chip สีตามสถานะ)
+    </p>
+    <div class="demo-card__live">
+      <app-data-table [data]="tableRows" [columns]="tableColumns" [pageSize]="5" />
+    </div>
+    <pre class="code"><code>{{ snippets.table }}</code></pre>
+  </section>
+
+  <!-- Live form value -->
+  <section class="demo-card col-12">
+    <div class="demo-card__head">
+      <h2>Live form value</h2>
+      <code class="tag" [class.tag--ok]="form.valid" [class.tag--err]="form.invalid">
+        {{ form.valid ? 'VALID' : 'INVALID' }}
+      </code>
+    </div>
+    <pre class="code"><code>{{ form.value | json }}</code></pre>
+  </section>
+</form>

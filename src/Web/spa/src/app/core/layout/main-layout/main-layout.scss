@@ -1,0 +1,34 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.layout {
+  flex: 1;
+  background:
+    radial-gradient(
+      140% 120% at 100% -10%,
+      color-mix(in oklab, var(--mat-sys-primary) 7%, transparent),
+      transparent 55%
+    ),
+    var(--mat-sys-surface-container-low);
+}
+
+.layout__sidenav {
+  width: 264px;
+  border-right: 1px solid color-mix(in oklab, var(--mat-sys-outline-variant) 55%, transparent);
+  background: var(--mat-sys-surface);
+}
+
+.layout__content {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.content {
+  flex: 1;
+  box-sizing: border-box;
+  padding: 24px clamp(16px, 3vw, 40px) 48px;
+}

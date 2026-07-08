@@ -1,0 +1,48 @@
+<header class="page-head">
+  <div>
+    <nav class="crumb">Home <span>/</span> <strong>Products</strong></nav>
+    <h1>Products</h1>
+    <p class="muted">Manage your fertility &amp; wellness catalog — pricing, stock, and details.</p>
+  </div>
+  <div class="page-head__tools">
+    <button matButton>
+      <mat-icon>download</mat-icon>
+      Export
+    </button>
+    <button matButton="filled">
+      <mat-icon>add</mat-icon>
+      New product
+    </button>
+  </div>
+</header>
+
+<section class="row kpis">
+  @for (kpi of kpis; track kpi.label) {
+    <div class="kpi col-12 col-sm-6 col-lg-3">
+      <div class="kpi__row">
+        <span class="kpi__label">{{ kpi.label }}</span>
+        <span class="kpi__chip kpi__chip--{{ kpi.tone }}"><mat-icon>{{ kpi.icon }}</mat-icon></span>
+      </div>
+      <div class="kpi__value">{{ kpi.value }}</div>
+      <div class="kpi__hint kpi__hint--{{ kpi.tone }}">{{ kpi.hint }}</div>
+    </div>
+  }
+</section>
+
+<section class="table-section">
+  <div class="table-head">
+    <h2>All products</h2>
+    <span class="count">{{ rows.length }} shown</span>
+  </div>
+
+  @if (loading) {
+    <mat-progress-bar class="table-progress" mode="indeterminate" />
+  }
+
+  <app-data-table
+    [data]="rows"
+    [columns]="columns"
+    [pageSize]="8"
+    emptyText="No products found"
+  />
+</section>

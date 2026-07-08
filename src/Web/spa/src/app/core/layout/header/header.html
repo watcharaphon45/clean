@@ -1,0 +1,31 @@
+<mat-toolbar class="topbar">
+  <button matIconButton aria-label="Toggle navigation" (click)="menuToggle.emit()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="topbar__brand">
+    <span class="topbar__logo"><mat-icon>inventory_2</mat-icon></span>
+    <span class="topbar__title">Clean<strong>Admin</strong></span>
+  </span>
+
+  <span class="topbar__spacer"></span>
+
+  <button matIconButton aria-label="Notifications">
+    <mat-icon matBadge="3" matBadgeColor="warn" matBadgeSize="small">notifications</mat-icon>
+  </button>
+
+  <button type="button" class="topbar__user" [matMenuTriggerFor]="userMenu" aria-label="Open user menu">
+    <span class="topbar__avatar">W</span>
+    <span class="topbar__user-meta">
+      <span class="topbar__username">Watcharaphon</span>
+      <span class="topbar__role">Administrator</span>
+    </span>
+    <mat-icon class="topbar__caret">arrow_drop_down</mat-icon>
+  </button>
+
+  <mat-menu #userMenu="matMenu">
+    <button matMenuItem><mat-icon>person</mat-icon> Profile</button>
+    <button matMenuItem><mat-icon>settings</mat-icon> Settings</button>
+    <button matMenuItem><mat-icon>logout</mat-icon> Sign out</button>
+  </mat-menu>
+</mat-toolbar>

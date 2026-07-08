@@ -1,7 +1,10 @@
+using System;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Application.Common.Interfaces;
+using Domain.Common;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.DbContexts;
@@ -12,7 +15,7 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     {
     }
 
-    public DbSet<Domain.Entities.Product> Products => Set<Domain.Entities.Product>();
+    public DbSet<Product> Products => Set<Product>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -24,7 +27,21 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
-        // TODO: Here you can intercept SaveChanges to update Created/LastModified properties for BaseAuditableEntity automatically
+        var now = DateTimeOffset.UtcNow;
+
+        foreach (var entry in ChangeTracker.Entries<BaseAuditableEntity>())
+        {
+            switch (entry.State)
+            {
+                case EntityState.Added:
+                    entry.Entity.Created = now;
+                    break;
+
+                case EntityState.Modified:
+                    entry.Entity.LastModified = now;
+                    break;
+            }
+        }
 
         return await base.SaveChangesAsync(cancellationToken);
     }

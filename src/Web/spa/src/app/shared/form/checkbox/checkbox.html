@@ -1,0 +1,8 @@
+<mat-checkbox
+  [checked]="checked()"
+  [required]="required()"
+  [disabled]="disabled()"
+  (change)="onToggle($event.checked)"
+>
+  {{ label() }}
+</mat-checkbox>

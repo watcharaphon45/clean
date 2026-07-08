@@ -1,1 +1,133 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: (
+        plain-family: Prompt,
+        brand-family: Prompt,
+      ),
+      density: 0,
+    )
+  );
+
+  // Softer, rounder corners for a gentle ("ละมุน") feel.
+  --mat-sys-corner-small: 10px;
+  --mat-sys-corner-medium: 14px;
+  --mat-sys-corner-large: 20px;
+  --mat-sys-corner-extra-large: 28px;
+}
+
+body {
+  // Defer to the user's system light/dark preference.
+  color-scheme: light dark;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+/* Semantic status colors (separate from the Material accent) — stock states, etc. */
+:root {
+  --app-success: #2e7d32; --app-success-bg: #dcf1de;
+  --app-warning: #9a5b00; --app-warning-bg: #ffe4c0;
+  --app-danger:  #ba1a1a; --app-danger-bg:  #ffdad6;
+
+  // Soft, layered shadows + rounded surfaces
+  --app-radius: 20px;
+  --app-shadow-soft: 0 1px 2px rgba(15, 23, 23, 0.04), 0 6px 20px rgba(15, 23, 23, 0.07);
+  --app-shadow-hover: 0 2px 8px rgba(15, 23, 23, 0.07), 0 14px 34px rgba(15, 23, 23, 0.11);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-success: #7fd487; --app-success-bg: #12321a;
+    --app-warning: #ffb95c; --app-warning-bg: #3a2500;
+    --app-danger:  #ffb4ab; --app-danger-bg:  #4a1411;
+
+    --app-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.45);
+    --app-shadow-hover: 0 2px 10px rgba(0, 0, 0, 0.4), 0 18px 40px rgba(0, 0, 0, 0.6);
+  }
+}
+
+// Respect users who prefer less motion.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
 /* You can add global styles to this file, and also import other style files */
+
+/* ============================================================
+   12-column grid system (CSS Grid, Bootstrap-style classes)
+   Usage:
+     <div class="row">
+       <div class="col-12 col-md-6">…</div>
+       <div class="col-12 col-md-6">…</div>
+     </div>
+   - col-{1..12}            : span N columns at all widths
+   - col-{sm|md|lg|xl}-{1..12} : span N from that breakpoint up (mobile-first)
+   - offset-{…}-{0..11}     : leave N empty columns on the left
+   - gutter override        : <div class="row" style="--grid-gap: 12px">
+   ============================================================ */
+$grid-columns: 12;
+$grid-breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+);
+
+.row {
+  display: grid;
+  grid-template-columns: repeat($grid-columns, minmax(0, 1fr));
+  gap: var(--grid-gap, 24px);
+}
+
+// Base columns / offsets (all widths)
+@for $i from 1 through $grid-columns {
+  .col-#{$i} {
+    grid-column-end: span $i;
+  }
+}
+@for $i from 0 through $grid-columns - 1 {
+  .offset-#{$i} {
+    grid-column-start: #{$i + 1};
+  }
+}
+
+// Responsive columns / offsets (min-width, mobile-first)
+@each $name, $width in $grid-breakpoints {
+  @media (min-width: $width) {
+    @for $i from 1 through $grid-columns {
+      .col-#{$name}-#{$i} {
+        grid-column-end: span $i;
+      }
+    }
+    @for $i from 0 through $grid-columns - 1 {
+      .offset-#{$name}-#{$i} {
+        grid-column-start: #{$i + 1};
+      }
+    }
+  }
+}
+
