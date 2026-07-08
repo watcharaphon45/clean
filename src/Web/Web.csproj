@@ -6,8 +6,19 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <!-- The Angular SPA in spa/ is built by `ng build` (npm), NOT MSBuild.
+       Stop Visual Studio's bundled TypeScript MSBuild target from trying to
+       compile spa/tsconfig.json with its old tsc (which rejects modern
+       target/module such as ES2022 / "preserve"). -->
+  <PropertyGroup>
+    <TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
+    <TypeScriptCompileOnSaveEnabled>false</TypeScriptCompileOnSaveEnabled>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.9" />
+    <!-- Pin patched Microsoft.OpenApi to override the vulnerable 2.0.0 pulled in transitively (CVE-2026-49451 / GHSA-v5pm-xwqc-g5wc) -->
+    <PackageReference Include="Microsoft.OpenApi" Version="2.10.0" />
   </ItemGroup>
 
   <ItemGroup>

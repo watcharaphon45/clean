@@ -480,3 +480,19 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Claude Code
+# Personal, machine-specific settings — keep .claude/settings.json shareable/tracked.
+.claude/settings.local.json
+
+# Local environment overrides (never commit secrets)
+.env.local
+.env.*.local
+
+# Dev/local app settings — hold local DB connection strings + credentials (keep out of git).
+# A redacted `appsettings.Development.json.example` template IS committed so teammates
+# know the shape; copy it to appsettings.Development.json and fill in real values locally.
+src/Web/appsettings.Development.json
+src/Web/appsettings.*.Local.json
+!src/Web/appsettings.Development.json.example
+

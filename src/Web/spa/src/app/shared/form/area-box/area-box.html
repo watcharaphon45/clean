@@ -1,0 +1,18 @@
+<mat-form-field appearance="outline" class="field">
+  @if (label()) {
+    <mat-label>{{ label() }}</mat-label>
+  }
+  <textarea
+    matInput
+    [rows]="rows()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [required]="required()"
+    [disabled]="disabled()"
+    (input)="onInput($event)"
+    (blur)="onTouched()"
+  ></textarea>
+  @if (hint()) {
+    <mat-hint>{{ hint() }}</mat-hint>
+  }
+</mat-form-field>

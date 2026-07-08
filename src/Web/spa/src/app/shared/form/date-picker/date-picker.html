@@ -1,0 +1,23 @@
+<mat-form-field appearance="outline" class="field">
+  @if (label()) {
+    <mat-label>{{ label() }}</mat-label>
+  }
+  <input
+    matInput
+    [matDatepicker]="picker"
+    [formControl]="control"
+    [required]="required()"
+    [placeholder]="placeholder() || 'dd/mm/yyyy'"
+    inputmode="numeric"
+    autocomplete="off"
+    maxlength="10"
+    (keydown)="onKeydown($event)"
+    (input)="onInput($event)"
+    (blur)="onTouched()"
+  />
+  <mat-datepicker-toggle matIconSuffix [for]="picker" />
+  <mat-datepicker #picker />
+  @if (hint()) {
+    <mat-hint>{{ hint() }}</mat-hint>
+  }
+</mat-form-field>

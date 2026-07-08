@@ -1,0 +1,34 @@
+<div class="sidenav">
+  <p class="sidenav__label">Menu</p>
+  <mat-nav-list>
+    @for (item of mainNav; track item.route) {
+      <a
+        mat-list-item
+        [routerLink]="item.route"
+        routerLinkActive="is-active"
+        (click)="navigate.emit()"
+      >
+        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        <span matListItemTitle>{{ item.label }}</span>
+        @if (item.badge) {
+          <span matListItemMeta class="sidenav__badge">{{ item.badge }}</span>
+        }
+      </a>
+    }
+  </mat-nav-list>
+
+  <p class="sidenav__label">System</p>
+  <mat-nav-list>
+    @for (item of systemNav; track item.route) {
+      <a
+        mat-list-item
+        [routerLink]="item.route"
+        routerLinkActive="is-active"
+        (click)="navigate.emit()"
+      >
+        <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+        <span matListItemTitle>{{ item.label }}</span>
+      </a>
+    }
+  </mat-nav-list>
+</div>

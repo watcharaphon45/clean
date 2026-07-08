@@ -1,0 +1,145 @@
+:host {
+  display: block;
+}
+
+/* ---- Page header ---- */
+.page-head {
+  margin-bottom: 22px;
+}
+
+.crumb {
+  font-size: 0.76rem;
+  color: var(--mat-sys-on-surface-variant);
+  margin-bottom: 8px;
+}
+
+.crumb strong {
+  color: var(--mat-sys-on-surface);
+  font-weight: 600;
+}
+
+.crumb span {
+  margin: 0 4px;
+}
+
+.page-head h1 {
+  margin: 0;
+  font-size: 1.72rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.page-head p.muted {
+  margin: 6px 0 0;
+  max-width: 60ch;
+}
+
+/* ---- Grid of demo cards ---- */
+/* Uses the global 12-column grid (.row + .col-*) — see styles.scss.
+   Cards are col-12 col-md-6 (1-up on mobile, 2-up from md). */
+.demo-grid {
+  --grid-gap: 20px;
+  align-items: start;
+}
+
+.demo-card {
+  background: var(--mat-sys-surface);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow-soft);
+  padding: 20px;
+}
+
+.demo-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.demo-card__head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.demo-card p.muted {
+  margin: 4px 0 16px;
+  font-size: 0.85rem;
+}
+
+.demo-card__live {
+  margin-bottom: 16px;
+}
+
+/* ---- Inline tag / status chip ---- */
+.tag {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.74rem;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--mat-sys-surface-container-highest);
+  color: var(--mat-sys-primary);
+  white-space: nowrap;
+}
+
+.tag--ok {
+  background: var(--app-success-bg);
+  color: var(--app-success);
+}
+
+.tag--err {
+  background: var(--app-danger-bg);
+  color: var(--app-danger);
+}
+
+/* ---- Code blocks ---- */
+.code {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--mat-sys-surface-container-low);
+  border: 1px solid color-mix(in oklab, var(--mat-sys-outline-variant) 55%, transparent);
+  overflow-x: auto;
+}
+
+.code code {
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre;
+  color: var(--mat-sys-on-surface);
+}
+
+/* ---- Grid system showcase ---- */
+.grid-demo {
+  margin-bottom: 16px;
+}
+
+.grid-demo .row {
+  margin-bottom: 12px;
+}
+
+.grid-demo .row:last-child {
+  margin-bottom: 0;
+}
+
+.grid-demo__col {
+  display: block;
+  padding: 12px 10px;
+  text-align: center;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: 10px;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+}
+
+.grid-demo__col--accent {
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+}
